@@ -3,208 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Kai &amp; Kōrero</title>
-<meta name="claude:search" content="A deck of 240 family conversation questions for the dinner table or a car trip. Pick one of six topics or a surprise, read the card aloud, then flip a switch for a follow-up. Adds names to take turns, a little ones filter and favourites. Looks like playing cards on a red gingham tablecloth. Also known as conversation starters or table talk cards.">
+<title>Kiwi Trivia Pursuit: Genus Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light dark;
-    --cloth:light-dark(#fff,#3b0f14);--check:light-dark(rgba(206,38,48,.42),rgba(214,48,58,.26));
-    --ink:light-dark(#2a1416,#fbeeea);--card:light-dark(#fff,#24181a);--soft:light-dark(#fff1ee,#33211f);
-    --muted:light-dark(#6d5153,#cdb3b0);--line:light-dark(#ecd2cf,#543838);--accent:#17657d}
-  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-  *{box-sizing:border-box;min-width:0}
-  [hidden]{display:none!important}
-  body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;background-color:var(--cloth);
-    background-image:linear-gradient(90deg,var(--check) 50%,transparent 50%),linear-gradient(var(--check) 50%,transparent 50%);background-size:56px 56px}
-  main{max-width:640px;margin:auto;padding:22px 16px 40px}
-  button,input,summary{font:inherit;color:inherit}
-  button,summary,label{cursor:pointer}
-  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root{
+    --bg:#f6f1e7; --ink:#1f2430; --muted:#6b6f7b; --card:#fffdf8; --line:#e4dccb;
+    --geo:#2f6fd6; --ent:#e0559b; --his:#e8b81c; --art:#8a5a36; --sci:#2e9c5a; --spo:#ee7a24;
+    --accent:var(--geo);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+  body{min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
+  .wrap{width:100%;max-width:560px}
+  header{text-align:center;margin-bottom:18px}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.7rem,6vw,2.3rem);margin:6px 0 2px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0;font-size:.95rem}
+  .edition{margin:0 0 6px;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .wheel{width:64px;height:64px;margin:0 auto}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .cat{border:0;border-radius:14px;padding:12px 6px;font:800 .82rem Nunito,sans-serif;color:#fff;cursor:pointer;
+       box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s, box-shadow .08s, outline-color .2s;outline:3px solid transparent;outline-offset:2px;line-height:1.15}
+  .cat:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .cat .ico{display:block;font-size:1.35rem;margin-bottom:4px}
+  .cat.sel{outline-color:var(--ink)}
+  .cat[data-c=his]{color:#3a2c00}
+  .random{width:100%;border:2px dashed var(--line);background:transparent;border-radius:14px;padding:10px;font:800 .9rem Nunito,sans-serif;color:var(--ink);cursor:pointer;margin-bottom:18px}
+  .random:hover{border-color:var(--muted)}
+  .card{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,40,10,.08);overflow:hidden}
+  .band{background:var(--accent);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+  .band.dark{color:#3a2c00}
+  .band small{font-weight:600;opacity:.9}
+  .body{padding:22px 20px 20px;min-height:150px}
+  .q{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.2rem,4.6vw,1.5rem);line-height:1.35;margin:0}
+  .empty{color:var(--muted);text-align:center;padding:30px 0;font-size:1rem}
+  .reveal{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer;user-select:none}
+  .switch{position:relative;width:58px;height:32px;flex:none}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .track{position:absolute;inset:0;background:#cfc7b6;border-radius:99px;transition:background .2s}
+  .track::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track::after{transform:translateX(26px)}
+  .switch input:focus-visible + .track{outline:3px solid var(--ink);outline-offset:2px}
+  .reveal-label{font-weight:800}
+  .answer{max-height:0;overflow:hidden;transition:max-height .3s ease, padding .3s ease;padding:0 20px;background:#faf6ec}
+  .answer.show{max-height:220px;padding:16px 20px 18px}
+  .answer .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+  .answer .a{font-size:1.2rem;font-weight:800;margin-top:4px}
+  .answer .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+  .actions{display:flex;gap:10px;margin-top:14px}
+  .btn{flex:1;border:0;border-radius:14px;padding:14px;font:800 1rem Nunito,sans-serif;cursor:pointer;background:var(--ink);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);flex:0 0 auto;padding:14px 16px}
+  .btn:disabled{opacity:.4;cursor:default}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 </style>
 </head>
 <body>
-<main>
-<style>
-  header{background:#b51f2b;color:#fff;border-radius:18px;padding:16px 20px 14px;text-align:center;margin-bottom:16px}
-  h1{font:800 clamp(2.1rem,9vw,3rem)/1.05 Grandstander,Nunito,sans-serif;margin:0}
-  header p{margin:4px 0 0;font-weight:600}
-  #cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  #cats button{min-height:58px;border:3px solid transparent;border-radius:14px;color:#fff;font-weight:800;line-height:1.15;padding:8px 6px}
-  #cats button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
-  #random{width:100%;min-height:48px;margin:10px 0 26px;border:0;border-radius:14px;background:var(--ink);color:var(--card);font-weight:800}
-</style>
-<header>
-  <h1>Kai &amp; Kōrero</h1>
-  <p>Good food, good talk. <span id="total">240</span> questions for the family table.</p>
-</header>
-<div id="cats" role="group" aria-label="Topics"></div>
-<button id="random">Surprise me</button>
+<div class="wrap">
+  <header>
+    <svg class="wheel" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#fffdf8" stroke="#1f2430" stroke-width="2"/>
+      <g stroke="#1f2430" stroke-width="1.5">
+        <path d="M32 32 L32 2 A30 30 0 0 1 57.98 17 Z" fill="#2f6fd6"/>
+        <path d="M32 32 L57.98 17 A30 30 0 0 1 57.98 47 Z" fill="#e0559b"/>
+        <path d="M32 32 L57.98 47 A30 30 0 0 1 32 62 Z" fill="#e8b81c"/>
+        <path d="M32 32 L32 62 A30 30 0 0 1 6.02 47 Z" fill="#8a5a36"/>
+        <path d="M32 32 L6.02 47 A30 30 0 0 1 6.02 17 Z" fill="#2e9c5a"/>
+        <path d="M32 32 L6.02 17 A30 30 0 0 1 32 2 Z" fill="#ee7a24"/>
+      </g>
+      <circle cx="32" cy="32" r="7" fill="#fffdf8" stroke="#1f2430" stroke-width="1.5"/>
+    </svg>
+    <h1>Kiwi Trivia Pursuit</h1>
+    <p class="edition">Genus Edition · 4,800 questions</p>
+    <p class="sub">Pick a category, read the question, flip the switch for the answer.</p>
+  </header>
 
-<style>
-  #deck{position:relative;margin:0 6px}
-  #deck::before,#deck::after{content:"";position:absolute;inset:0;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-  #deck::before{transform:rotate(-2.2deg)}#deck::after{transform:rotate(1.5deg)}
-  #card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 26px rgba(60,10,15,.28)}
-  #card.deal{animation:deal .28s ease-out}
-  @keyframes deal{from{transform:translateY(-22px) rotate(-3deg);opacity:.2}}
-  #band{display:flex;justify-content:space-between;gap:10px;background:var(--accent);color:#fff;padding:12px 20px;font-weight:800}
-  #turn{margin:20px 22px 0;font-weight:800;color:var(--muted)}
-  #q{font:700 clamp(1.45rem,5.6vw,2rem)/1.22 Grandstander,Nunito,sans-serif;margin:0;padding:22px 22px 26px;min-height:190px;display:grid;align-content:center}
-  #turn:not([hidden])+#q{padding-top:8px}
-  #reveal{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 22px;border-top:1px solid var(--line);font-weight:800}
-  #toggle{appearance:none;flex:none;width:58px;height:32px;margin:0;border-radius:99px;background:light-dark(#a88f8d,#7d6462);position:relative;cursor:pointer;transition:background .2s}
-  #toggle::after{content:"";position:absolute;inset:4px auto 4px 4px;width:24px;border-radius:50%;background:#fff;transition:transform .2s}
-  #toggle:checked{background:var(--accent)}#toggle:checked::after{transform:translateX(26px)}
-  #f{margin:0;padding:16px 22px 20px;background:var(--soft);font-size:1.15rem;font-weight:600}
-  #acts{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin:28px 0 20px}
-  #acts button{min-height:54px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:800}
-  #acts #next{background:var(--ink);color:var(--card)}
-  #acts button:disabled{opacity:.55;cursor:default}
-  #acts #fav[aria-pressed=true]{background:#b51f2b;border-color:#b51f2b;color:#fff}
-</style>
-<div id="deck"><article id="card">
-  <div id="band"><span id="cat"></span><span id="count"></span></div>
-  <p id="turn" hidden></p>
-  <p id="q" aria-live="polite"></p>
-  <label id="reveal"><input type="checkbox" role="switch" id="toggle"><span>Dig deeper</span></label>
-  <p id="f" hidden></p>
-</article></div>
-<div id="acts"><button id="back">Back</button><button id="next">Next question</button><button id="fav" aria-pressed="false">Save</button></div>
+  <div class="cats" id="cats"></div>
+  <button class="random" id="randomBtn">🎲 Surprise me (random category)</button>
 
-<style>
-  #tools{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:6px 20px}
-  .row,details{border-bottom:1px solid var(--line)}
-  .row{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700}
-  .row input{width:22px;height:22px;margin:0;accent-color:#b51f2b;flex:none}
-  summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.5rem}details[open] summary::after{content:"\2212"}
-  #names{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--soft);padding:8px 12px;font-size:16px}
-  details p{margin:6px 0 16px;color:var(--muted);font-size:.95rem}
-  #favs{list-style:none;margin:0;padding:0 0 12px}
-  #favs li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:4px 0}
-  #tools button{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:0 4px;flex:none}
-  #foot{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;min-height:52px}
-  #foot a{color:inherit;font-weight:700;padding:10px 4px}
-</style>
-<section id="tools" aria-label="Options">
-  <label class="row"><input type="checkbox" id="little"><span>Only questions that suit little ones</span></label>
-  <details><summary>Take turns</summary>
-    <input id="names" autocomplete="off" placeholder="Names, separated by commas" aria-label="Names, separated by commas">
-    <p>Each new card goes to the next person. Names stay on this device.</p></details>
-  <details><summary><span>Favourites (<span id="nfav">0</span>)</span></summary><ul id="favs"></ul></details>
-  <div id="foot"><button id="reset">Reshuffle all cards</button><a id="print" href="cards.html" hidden>Printable cards</a></div>
-</section>
-</main>
+  <div class="card" id="card">
+    <div class="band" id="band"><span id="catName">Choose a category</span><small id="count"></small></div>
+    <div class="body"><p class="empty" id="qEmpty">Tap a coloured category above to get your first question.</p><p class="q" id="q" hidden></p></div>
+    <label class="reveal" id="revealRow" hidden>
+      <span class="switch"><input type="checkbox" id="toggle"><span class="track"></span></span>
+      <span class="reveal-label" id="revealLabel">Show answer</span>
+    </label>
+    <div class="answer" id="answer" aria-live="polite">
+      <div class="lbl">Answer</div>
+      <div class="a" id="a"></div>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
 
-<script src="questions/all-about-you.js"></script>
-<script src="questions/our-whanau.js"></script>
-<script src="questions/remember-when.js"></script>
-<script src="questions/what-if.js"></script>
-<script src="questions/big-questions.js"></script>
-<script src="questions/just-for-laughs.js"></script>
-<script src="topics.js"></script>
+  <div class="actions">
+    <button class="btn" id="nextBtn" disabled>Next question</button>
+    <button class="btn ghost" id="resetBtn" title="Reshuffle every category and start fresh">↺ Reshuffle</button>
+  </div>
+  <footer>Questions don't repeat within a category until you've seen them all; your progress is remembered on this device.</footer>
+</div>
+
+<script src="questions/geography.js"></script>
+<script src="questions/entertainment.js"></script>
+<script src="questions/history.js"></script>
+<script src="questions/arts-literature.js"></script>
+<script src="questions/science-nature.js"></script>
+<script src="questions/sports-leisure.js"></script>
 <script>
-{
+const META = {
+  geo:{name:"Geography", ico:"🌏", colour:"var(--geo)"},
+  ent:{name:"Entertainment", ico:"🎬", colour:"var(--ent)"},
+  his:{name:"History", ico:"📜", colour:"var(--his)", dark:true},
+  art:{name:"Arts & Literature", ico:"🎨", colour:"var(--art)"},
+  sci:{name:"Science & Nature", ico:"🔬", colour:"var(--sci)"},
+  spo:{name:"Sports & Leisure", ico:"🏉", colour:"var(--spo)"}
+};
+const DATA = window.TRIVIA_QUESTIONS || {};
+const CATS = {};
+for (const k in META) CATS[k] = Object.assign({}, META[k], {q:(DATA[k]||[]).map(x=>[x.q,x.a,x.n||""])});
+
 const $ = id => document.getElementById(id);
-const DATA = window.KORERO_QUESTIONS, TOPICS = window.KORERO_TOPICS;
-const ALL = TOPICS.flatMap(t => DATA[t.id].map(c => ({...c, topic:t})));
-const find = q => ALL.find(c => c.q === q);
+let decks = {}, current = null, currentCat = null;
 
-// Progress is saved by question text, so editing the files never muddles it.
-const KEY = "kaiKorero.v1";
-let s = {seen:[], favs:[], names:"", little:false, mode:"random", turn:-1};
-try { s = {...s, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
-
-let trail = [], pos = -1;   // cards dealt this visit, for Back
-const people = () => s.names.split(",").map(n => n.trim()).filter(Boolean);
-const pool = () => ALL.filter(c => (s.mode === "random" || c.topic.id === s.mode) && (!s.little || c.k));
-
-function deal() {
-  if (pos < trail.length - 1) { pos++; return show(); }
-  const cards = pool();
-  if (!cards.length) return;
-  let left = cards.filter(c => !s.seen.includes(c.q));
-  if (!left.length) {       // topic finished: start it again
-    const done = new Set(cards.map(c => c.q));
-    s.seen = s.seen.filter(q => !done.has(q));
-    const last = trail[pos]?.card;
-    left = cards.length > 1 ? cards.filter(c => c !== last) : cards;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const STORE="kiwiTriviaGenus.v1";
+function idx(k){return CATS[k].q.map((_,i)=>i);}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(decks));}catch(e){}}
+function resetDecks(){for(const k in CATS) decks[k]=shuffle(idx(k)); save();}
+(function load(){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem(STORE)||"null");}catch(e){}
+  for(const k in CATS){
+    const ok=saved&&Array.isArray(saved[k])&&saved[k].every(i=>Number.isInteger(i)&&i>=0&&i<CATS[k].q.length);
+    decks[k]= ok ? saved[k] : shuffle(idx(k));
   }
-  if (s.mode === "random") { // pick the topic first, so each gets a fair go
-    const ids = [...new Set(left.map(c => c.topic.id))], id = ids[Math.floor(Math.random() * ids.length)];
-    left = left.filter(c => c.topic.id === id);
-  }
-  const card = left[Math.floor(Math.random() * left.length)], who = people();
-  s.seen.push(card.q);
-  if (who.length) s.turn = (s.turn + 1) % who.length;
-  trail.push({card, who: who[s.turn] || ""});
-  pos = trail.length - 1;
-  save(); show();
+})();
+
+const catsEl = $("cats");
+for(const k in CATS){
+  const c = CATS[k], b = document.createElement("button");
+  b.className="cat"; b.dataset.c=k; b.style.background=c.colour;
+  b.innerHTML=`<span class="ico">${c.ico}</span>${c.name}`;
+  b.onclick=()=>draw(k);
+  catsEl.appendChild(b);
 }
 
-function show() {
-  const {card, who} = trail[pos];
-  document.documentElement.style.setProperty("--accent", card.topic.colour);
-  $("cat").textContent = card.topic.name;
-  const cards = ALL.filter(c => c.topic === card.topic && (!s.little || c.k));
-  $("count").textContent = `${cards.filter(c => s.seen.includes(c.q)).length} of ${cards.length} seen`;
-  $("turn").hidden = !who; $("turn").textContent = who ? `${who}, this one's yours` : "";
-  $("q").textContent = card.q; $("f").textContent = card.f;
-  $("toggle").checked = false; $("f").hidden = true;
-  $("back").disabled = pos < 1;
-  $("card").classList.remove("deal"); void $("card").offsetWidth; $("card").classList.add("deal");
-  marks();
+function setReveal(on){
+  $("toggle").checked=on;
+  $("answer").classList.toggle("show",on);
+  $("revealLabel").textContent = on ? "Hide answer" : "Show answer";
 }
 
-function marks() {
-  document.querySelectorAll("#cats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === s.mode));
-  const on = s.favs.includes(trail[pos]?.card.q);
-  $("fav").setAttribute("aria-pressed", on); $("fav").textContent = on ? "Saved" : "Save";
-  const favs = s.favs.map(find).filter(Boolean);
-  $("nfav").textContent = favs.length;
-  $("favs").replaceChildren(...(favs.length ? favs.map(c => {
-    const li = document.createElement("li"), t = document.createElement("span"), b = document.createElement("button");
-    t.textContent = c.q; b.textContent = "Remove"; b.setAttribute("aria-label", "Remove: " + c.q);
-    b.onclick = () => { s.favs = s.favs.filter(q => q !== c.q); save(); marks(); };
-    li.append(t, b); return li;
-  }) : [Object.assign(document.createElement("li"), {textContent:"Tap Save on a card to keep it here."})]));
+function draw(k){
+  currentCat=k;
+  if(!CATS[k].q.length) return;
+  if(!decks[k].length) decks[k]=shuffle(idx(k));
+  current=CATS[k].q[decks[k].pop()]; save();
+  const c=CATS[k];
+  document.documentElement.style.setProperty("--accent",c.colour);
+  document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("sel",b.dataset.c===k));
+  $("band").classList.toggle("dark",!!c.dark);
+  $("catName").textContent=`${c.ico} ${c.name}`;
+  $("count").textContent=`${c.q.length-decks[k].length} of ${c.q.length}`;
+  $("qEmpty").hidden=true; $("q").hidden=false; $("revealRow").hidden=false;
+  setReveal(false);
+  $("q").textContent=current[0];
+  // fill answer after collapse so it can't be glimpsed mid-animation
+  setTimeout(()=>{ if(!$("toggle").checked){ $("a").textContent=current[1]; $("note").textContent=current[2]||""; } },320);
+  $("a").textContent=""; $("note").textContent="";
+  $("nextBtn").disabled=false;
 }
 
-const choose = mode => { s.mode = mode; trail = trail.slice(0, pos + 1); deal(); };
-TOPICS.forEach(t => {
-  const b = document.createElement("button");
-  b.textContent = t.name; b.dataset.id = t.id; b.style.background = t.colour;
-  b.onclick = () => choose(t.id); $("cats").append(b);
+$("toggle").addEventListener("change",e=>{
+  if(current){ $("a").textContent=current[1]; $("note").textContent=current[2]||""; }
+  setReveal(e.target.checked);
 });
-$("random").onclick = () => choose("random");
-$("next").onclick = deal;
-$("back").onclick = () => { if (pos > 0) { pos--; show(); } };
-$("toggle").onchange = e => { $("f").hidden = !e.target.checked; };
-$("fav").onclick = () => {
-  const q = trail[pos].card.q;
-  s.favs = s.favs.includes(q) ? s.favs.filter(x => x !== q) : [...s.favs, q];
-  save(); marks();
-};
-$("little").checked = s.little;
-$("little").onchange = e => { s.little = e.target.checked; trail = trail.slice(0, pos + 1); if (s.little && !trail[pos].card.k) deal(); else { save(); show(); } };
-$("names").value = s.names;
-$("names").oninput = e => { s.names = e.target.value; s.turn = -1; save(); };
-$("names").onchange = () => {  // give the card on the table to the first person
-  const who = people(); if (!who.length) { trail[pos].who = ""; return show(); }
-  s.turn = 0; trail = trail.slice(0, pos + 1); trail[pos].who = who[0]; save(); show();
-};
-$("reset").onclick = () => { s.seen = []; trail = []; pos = -1; deal(); scrollTo({top:0}); };
-$("total").textContent = ALL.length;
-$("print").hidden = window.self !== window.top;
-deal();
-}
+$("nextBtn").onclick=()=>currentCat&&draw(currentCat);
+$("randomBtn").onclick=()=>{const ks=Object.keys(CATS);draw(ks[Math.floor(Math.random()*ks.length)]);};
+$("resetBtn").onclick=()=>{resetDecks(); if(currentCat) draw(currentCat);};
 </script>
 </body>
 </html>

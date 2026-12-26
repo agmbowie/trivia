@@ -1,41 +1,49 @@
-# Kai & Kōrero
+# Kiwi Trivia Pursuit: Genus Edition
 
-*Good food, good talk.* A deck of 240 original conversation questions for families: 40 in each of six topics, every one with a "Dig deeper" follow-up. It is a plain web page; there is nothing to install or build.
+A simple, family-friendly trivia web app with the six classic categories and 800 questions in each (4,800 in total). The questions cover the whole world, with plenty about New Zealand mixed in.
 
-## Put it on GitHub Pages
+Pick a category, read the question, then flip the switch to see the answer.
 
-1. Create a new **public** repository on GitHub, for example `kai-and-korero`.
-2. Choose **Add file → Upload files**, then drag in everything from this folder. Keep the `questions` folder as it is.
-3. Press **Commit changes**.
-4. Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and press **Save**.
-5. Wait a minute or two, then visit `https://YOUR-USERNAME.github.io/kai-and-korero/`.
+## Features
 
-On a phone, use the browser's **Add to Home Screen** option so that it is handy at the table.
+- Six categories: Geography, Entertainment, History, Arts & Literature, Science & Nature, and Sports & Leisure.
+- 800 questions per category, at roughly the difficulty of the classic adult edition.
+- No repeats: you won't see a question again until you've seen every question in that category. Your progress is saved in the browser, and **↺ Reshuffle** starts again.
+- It's plain HTML, CSS and JavaScript: no build step, no server and no dependencies. It works offline once loaded, and also opens straight from your computer (`file://`).
 
-## What is in the folder
+## Files
 
-| File | What it does |
-| --- | --- |
-| `index.html` | The app |
-| `cards.html` | The whole deck as printable cards, 12 to an A4 page |
-| `topics.js` | Topic names and colours |
-| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The app icon for browser tabs and phone home screens |
-| `questions/` | One file of questions for each topic |
+```
+index.html                    the app
+questions/geography.js        800 questions each
+questions/entertainment.js
+questions/history.js
+questions/arts-literature.js
+questions/science-nature.js
+questions/sports-leisure.js
+```
 
-## Add or change questions
+## Publishing on GitHub Pages
 
-Open a file in `questions` on GitHub, press the pencil icon and edit. Each question is one line:
+1. Create a new repository and upload all of these files, keeping the `questions` folder.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
+4. After a minute or so, the app will be live at `https://<your-username>.github.io/<repo-name>/`.
+
+## Editing questions
+
+Each question file is a JavaScript array of entries:
 
 ```js
-{q:"What was the best five minutes of your day?", f:"What would have made it last longer?", k:1},
+{ "q": "What is New Zealand's highest mountain?", "a": "Aoraki / Mount Cook", "n": "About 3,724 m." }
 ```
 
 - `q` is the question.
-- `f` is the follow-up behind the "Dig deeper" switch.
-- `k:1` marks a question that suits younger children. Leave it out if it doesn't.
+- `a` is the answer.
+- `n` is an optional note shown under the answer.
 
-Keep the comma between lines. If your text needs a double quotation mark, type `\"`. The app counts the questions for you.
+You can add or remove entries freely; the app counts them automatically. Keep a comma between entries. If you remove questions, click **↺ Reshuffle** (or clear the site's stored data) so that saved progress matches the new list.
 
-## Privacy
+## A note on accuracy
 
-Names, favourites and progress are saved only in the browser on each device. They are never sent anywhere. The page loads its two fonts from Google Fonts.
+The questions were written with AI help and then fact-checked: every question was reviewed, and the doubtful or time-sensitive ones were checked against current sources (November 2026). Even so, with 4,800 questions a few errors may remain. Facts that change over time, such as record holders, are correct as of November 2026. If you spot a mistake, fix it in the relevant file.
