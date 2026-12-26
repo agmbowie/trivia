@@ -21,6 +21,9 @@ questions/history.js
 questions/arts-literature.js
 questions/science-nature.js
 questions/sports-leisure.js
+favicon.svg                   app icon for browser tabs
+favicon.ico                   app icon for older browsers
+apple-touch-icon.png          app icon for phone home screens
 ```
 
 ## Publishing on GitHub Pages
