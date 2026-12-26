@@ -6,16 +6,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Kiwi Trivia Pursuit: Genus Edition</title>
+<title>Kiwi Trivia: Standard Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f6f1e7; --ink:#1f2430; --muted:#6b6f7b; --card:#fffdf8; --line:#e4dccb;
-    --geo:#2f6fd6; --ent:#e0559b; --his:#e8b81c; --art:#8a5a36; --sci:#2e9c5a; --spo:#ee7a24;
+    --geo:#2f6fd6; --ent:#c73a80; --his:#e8b81c; --art:#8a5a36; --sci:#24804a; --spo:#ee7a24;
     --accent:var(--geo);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
   body{min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
   .wrap{width:100%;max-width:560px}
@@ -30,13 +31,13 @@
   .cat:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
   .cat .ico{display:block;font-size:1.35rem;margin-bottom:4px}
   .cat.sel{outline-color:var(--ink)}
-  .cat[data-c=his]{color:#3a2c00}
+  .cat[data-c=his],.cat[data-c=spo]{color:#3a2c00}
   .random{width:100%;border:2px dashed var(--line);background:transparent;border-radius:14px;padding:10px;font:800 .9rem Nunito,sans-serif;color:var(--ink);cursor:pointer;margin-bottom:18px}
   .random:hover{border-color:var(--muted)}
   .card{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,40,10,.08);overflow:hidden}
   .band{background:var(--accent);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
   .band.dark{color:#3a2c00}
-  .band small{font-weight:600;opacity:.9}
+  .band small{font-weight:600}
   .body{padding:22px 20px 20px;min-height:150px}
   .q{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.2rem,4.6vw,1.5rem);line-height:1.35;margin:0}
   .empty{color:var(--muted);text-align:center;padding:30px 0;font-size:1rem}
@@ -49,10 +50,10 @@
   .switch input:checked + .track::after{transform:translateX(26px)}
   .switch input:focus-visible + .track{outline:3px solid var(--ink);outline-offset:2px}
   .reveal-label{font-weight:800}
-  .answer{max-height:0;overflow:hidden;transition:max-height .3s ease, padding .3s ease;padding:0 20px;background:#faf6ec}
-  .answer.show{max-height:220px;padding:16px 20px 18px}
+  .answer{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease, padding .3s ease, visibility .3s;padding:0 20px;background:#faf6ec}
+  .answer.show{visibility:visible;max-height:260px;padding:16px 20px 18px}
   .answer .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
-  .answer .a{font-size:1.2rem;font-weight:800;margin-top:4px}
+  .answer .a{overflow-wrap:anywhere;font-size:1.2rem;font-weight:800;margin-top:4px}
   .answer .note{font-size:.88rem;color:var(--muted);margin-top:4px}
   .actions{display:flex;gap:10px;margin-top:14px}
   .btn{flex:1;border:0;border-radius:14px;padding:14px;font:800 1rem Nunito,sans-serif;cursor:pointer;background:var(--ink);color:#fff}
@@ -68,16 +69,16 @@
       <circle cx="32" cy="32" r="30" fill="#fffdf8" stroke="#1f2430" stroke-width="2"/>
       <g stroke="#1f2430" stroke-width="1.5">
         <path d="M32 32 L32 2 A30 30 0 0 1 57.98 17 Z" fill="#2f6fd6"/>
-        <path d="M32 32 L57.98 17 A30 30 0 0 1 57.98 47 Z" fill="#e0559b"/>
+        <path d="M32 32 L57.98 17 A30 30 0 0 1 57.98 47 Z" fill="var(--ent)"/>
         <path d="M32 32 L57.98 47 A30 30 0 0 1 32 62 Z" fill="#e8b81c"/>
         <path d="M32 32 L32 62 A30 30 0 0 1 6.02 47 Z" fill="#8a5a36"/>
-        <path d="M32 32 L6.02 47 A30 30 0 0 1 6.02 17 Z" fill="#2e9c5a"/>
+        <path d="M32 32 L6.02 47 A30 30 0 0 1 6.02 17 Z" fill="var(--sci)"/>
         <path d="M32 32 L6.02 17 A30 30 0 0 1 32 2 Z" fill="#ee7a24"/>
       </g>
       <circle cx="32" cy="32" r="7" fill="#fffdf8" stroke="#1f2430" stroke-width="1.5"/>
     </svg>
-    <h1>Kiwi Trivia Pursuit</h1>
-    <p class="edition">Genus Edition · 4,800 questions</p>
+    <h1>Kiwi Trivia</h1>
+    <p class="edition">Standard Edition · 4,800 questions</p>
     <p class="sub">Pick a category, read the question, flip the switch for the answer.</p>
   </header>
 
@@ -100,7 +101,7 @@
 
   <div class="actions">
     <button class="btn" id="nextBtn" disabled>Next question</button>
-    <button class="btn ghost" id="resetBtn" title="Reshuffle every category and start fresh">↺ Reshuffle</button>
+    <button class="btn ghost" id="resetBtn" title="Clear your progress in every category and start fresh">↺ Reshuffle</button>
   </div>
   <footer>Questions don't repeat within a category until you've seen them all; your progress is remembered on this device.</footer>
 </div>
@@ -118,27 +119,50 @@ const META = {
   his:{name:"History", ico:"📜", colour:"var(--his)", dark:true},
   art:{name:"Arts & Literature", ico:"🎨", colour:"var(--art)"},
   sci:{name:"Science & Nature", ico:"🔬", colour:"var(--sci)"},
-  spo:{name:"Sports & Leisure", ico:"🏉", colour:"var(--spo)"}
+  spo:{name:"Sports & Leisure", ico:"🏉", colour:"var(--spo)", dark:true}
 };
 const DATA = window.TRIVIA_QUESTIONS || {};
 const CATS = {};
 for (const k in META) CATS[k] = Object.assign({}, META[k], {q:(DATA[k]||[]).map(x=>[x.q,x.a,x.n||""])});
 
 const $ = id => document.getElementById(id);
-let decks = {}, current = null, currentCat = null;
+let current = null, currentCat = null;
 
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const STORE="kiwiTriviaGenus.v1";
-function idx(k){return CATS[k].q.map((_,i)=>i);}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(decks));}catch(e){}}
-function resetDecks(){for(const k in CATS) decks[k]=shuffle(idx(k)); save();}
-(function load(){
-  let saved=null; try{saved=JSON.parse(localStorage.getItem(STORE)||"null");}catch(e){}
-  for(const k in CATS){
-    const ok=saved&&Array.isArray(saved[k])&&saved[k].every(i=>Number.isInteger(i)&&i>=0&&i<CATS[k].q.length);
-    decks[k]= ok ? saved[k] : shuffle(idx(k));
+// Progress is saved by question text, not position, so questions can be added, removed or reordered freely.
+// seen[category] = Set of question ids; current = the question on screen (so a refresh brings it back).
+const STORE="kiwiTrivia.v2", OLD_STORE="kiwiTriviaGenus.v1";
+const seen = {};
+function qid(text){let h=5381,g=52711;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);h=(h*33)^c;g=(g*31)^c;}return (h>>>0).toString(36)+(g>>>0).toString(36);}
+for(const k in CATS){ CATS[k].q.forEach(x=>x.id=qid(x[0])); seen[k]=new Set(); }
+function read(key){try{return JSON.parse(localStorage.getItem(key)||"null");}catch(e){return null;}}
+function save(){
+  const out={seen:{},current:current&&{cat:currentCat,id:current.id}};
+  for(const k in seen) out.seen[k]=[...seen[k]];
+  try{localStorage.setItem(STORE,JSON.stringify(out));return true;}catch(e){return false;}
+}
+function unseen(k){return CATS[k].q.filter(x=>!seen[k].has(x.id));}
+function resetProgress(){for(const k in seen) seen[k].clear();}
+function loadProgress(){
+  const saved=read(STORE);
+  if(saved&&saved.seen){
+    for(const k in CATS){
+      const ids=new Set(CATS[k].q.map(x=>x.id));
+      if(Array.isArray(saved.seen[k])) saved.seen[k].forEach(id=>{if(ids.has(id)) seen[k].add(id);});
+    }
+    const c=saved.current, q=c&&CATS[c.cat]&&CATS[c.cat].q.find(x=>x.id===c.id);
+    if(q) show(c.cat,q);
+    return;
   }
-})();
+  // Carry over progress from the first version, which stored the positions of unseen questions.
+  const old=read(OLD_STORE);
+  if(!old) return;
+  for(const k in CATS){
+    if(!Array.isArray(old[k])) continue;
+    const left=new Set(old[k]);
+    CATS[k].q.forEach((x,i)=>{if(!left.has(i)) seen[k].add(x.id);});
+  }
+  if(save()) try{localStorage.removeItem(OLD_STORE);}catch(e){}
+}
 
 const catsEl = $("cats");
 for(const k in CATS){
@@ -156,32 +180,48 @@ function setReveal(on){
 }
 
 function draw(k){
-  currentCat=k;
   if(!CATS[k].q.length) return;
-  if(!decks[k].length) decks[k]=shuffle(idx(k));
-  current=CATS[k].q[decks[k].pop()]; save();
+  let pool=unseen(k);
+  if(!pool.length){
+    seen[k].clear();
+    pool=CATS[k].q.filter(x=>x!==current);   // don't open a new round with the question just shown
+    if(!pool.length) pool=CATS[k].q;
+  }
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  seen[k].add(q.id);
+  show(k,q);
+  save();
+}
+
+function show(k,q){
+  currentCat=k; current=q;
   const c=CATS[k];
   document.documentElement.style.setProperty("--accent",c.colour);
   document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("sel",b.dataset.c===k));
   $("band").classList.toggle("dark",!!c.dark);
   $("catName").textContent=`${c.ico} ${c.name}`;
-  $("count").textContent=`${c.q.length-decks[k].length} of ${c.q.length}`;
+  $("count").textContent=`${c.q.length-unseen(k).length} of ${c.q.length}`;
   $("qEmpty").hidden=true; $("q").hidden=false; $("revealRow").hidden=false;
   setReveal(false);
-  $("q").textContent=current[0];
-  // fill answer after collapse so it can't be glimpsed mid-animation
-  setTimeout(()=>{ if(!$("toggle").checked){ $("a").textContent=current[1]; $("note").textContent=current[2]||""; } },320);
+  $("q").textContent=q[0];
+  // the answer is only put on the page when the switch is flipped
   $("a").textContent=""; $("note").textContent="";
   $("nextBtn").disabled=false;
 }
 
 $("toggle").addEventListener("change",e=>{
-  if(current){ $("a").textContent=current[1]; $("note").textContent=current[2]||""; }
+  if(e.target.checked&&current){ $("a").textContent=current[1]; $("note").textContent=current[2]; }
   setReveal(e.target.checked);
 });
 $("nextBtn").onclick=()=>currentCat&&draw(currentCat);
 $("randomBtn").onclick=()=>{const ks=Object.keys(CATS);draw(ks[Math.floor(Math.random()*ks.length)]);};
-$("resetBtn").onclick=()=>{resetDecks(); if(currentCat) draw(currentCat);};
+$("resetBtn").onclick=()=>{
+  if(!Object.values(seen).some(s=>s.size)) return;   // nothing to clear
+  if(!confirm("Start again? This clears your progress in all six categories.")) return;
+  resetProgress();
+  if(currentCat) draw(currentCat); else save();
+};
+loadProgress();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Kiwi Trivia Pursuit: Genus Edition
+# Kiwi Trivia: Standard Edition
 
 A simple, family-friendly trivia web app with the six classic categories and 800 questions in each (4,800 in total). The questions cover the whole world, with plenty about New Zealand mixed in.
 
@@ -8,7 +8,7 @@ Pick a category, read the question, then flip the switch to see the answer.
 
 - Six categories: Geography, Entertainment, History, Arts & Literature, Science & Nature, and Sports & Leisure.
 - 800 questions per category, at roughly the difficulty of the classic adult edition.
-- No repeats: you won't see a question again until you've seen every question in that category. Your progress is saved in the browser, and **↺ Reshuffle** starts again.
+- No repeats: you won't see a question again until you've seen every question in that category. Your progress and current question are saved in the browser, and **↺ Reshuffle** starts again (it asks first).
 - It's plain HTML, CSS and JavaScript: no build step, no server and no dependencies. It works offline once loaded, and also opens straight from your computer (`file://`).
 
 ## Files
@@ -45,7 +45,7 @@ Each question file is a JavaScript array of entries:
 - `a` is the answer.
 - `n` is an optional note shown under the answer.
 
-You can add or remove entries freely; the app counts them automatically. Keep a comma between entries. If you remove questions, click **↺ Reshuffle** (or clear the site's stored data) so that saved progress matches the new list.
+You can add or remove entries freely; the app counts them automatically. Keep a comma between entries. Saved progress adjusts by itself: new questions join the unseen ones straight away, removed ones drop out, and a reworded question counts as new.
 
 ## A note on accuracy
 
